@@ -12,6 +12,7 @@ const commands = {
   education: "/experience",
   research: "/research",
   achievements: "/achievements",
+  instagram: social.instagram,
   github: social.github,
   linkedin: social.linkedin,
   resume: "/resume",
@@ -82,7 +83,12 @@ export default function Tools({
     try {
       const r = await fetch("/api/ask", {
         method: "POST",
-        body: JSON.stringify({ q: v }),
+        body: JSON.stringify({
+          q: v,
+          context: history[0]?.links
+            .find((l) => l.url.startsWith("/projects/"))
+            ?.url.split("/")[2],
+        }),
       });
       if (r.ok && r.body && r.headers.has("X-Matches")) {
         const links = JSON.parse(
@@ -99,7 +105,10 @@ export default function Tools({
       }
       const result = await r.json();
       if (!r.ok) throw Error(result.message);
-      add((h) => [{ ...result, source: v + " · " + result.source }, ...h]);
+      add((h) => [
+        { ...result, source: v + " · " + result.source },
+        ...h.slice(0, 19),
+      ]);
     } catch {
       add((h) => [
         {
@@ -130,7 +139,7 @@ export default function Tools({
               ? "Search pages, technologies and projects"
               : term
                 ? "$ help"
-                : "Ask about my work…"
+                : "Ask about Mayank, a project or his experience…"
           }
           value={q}
           maxLength={400}
@@ -142,7 +151,16 @@ export default function Tools({
           </button>
         )}
       </form>
-      <div className="results" aria-live="polite">
+      {!term && !search && !history.length && (
+        <p className="askNote">
+          Answers use Mayank’s public portfolio. Some questions may go to
+          Gemini. Keep private details out of chat.
+        </p>
+      )}
+      <div
+        className={term || search ? "results" : "results askResults"}
+        aria-live="polite"
+      >
         {search
           ? matches.length
             ? matches.map((e, i) => (
@@ -154,7 +172,9 @@ export default function Tools({
           : history.map((r, i) => (
               <article key={i}>
                 <strong>{r.source}</strong>
-                <p>{r.answer}</p>
+                <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                  {r.answer}
+                </p>
                 {r.links.map((e, j) => (
                   <Link key={j} href={e.url}>
                     {e.title} ↗
@@ -166,7 +186,10 @@ export default function Tools({
           !term &&
           !history.length &&
           [
+            "Who is Mayank?",
             "What are Mayank’s strongest projects?",
+            "What are his ambassador roles?",
+            "What’s his Instagram?",
             "Explain FieldProof AI",
             "Where can I download the resume?",
           ].map((v) => (

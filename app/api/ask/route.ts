@@ -1,3 +1,4 @@
+import { profileAnswer } from "@/lib/answers";
 import { search } from "@/lib/search";
 import { published } from "@/lib/store";
 import { parse, allow, same, json } from "@/lib/server";
@@ -5,14 +6,29 @@ import { z } from "zod";
 export async function POST(req: Request) {
   if (!same(req)) return json("Origin rejected.", 403);
   const input = z
-    .object({ q: z.string().trim().min(1).max(400) })
+    .object({
+      q: z.string().trim().min(1).max(400),
+      context: z
+        .string()
+        .regex(/^[a-z0-9-]{1,80}$/)
+        .optional(),
+    })
+    .strict()
     .safeParse(await parse(req, 2500).catch(() => null));
   if (!input.success) return json("Enter a question up to 400 characters.");
-  const hits = search(await published(), input.data.q);
-  const links = hits.slice(0, 3).map(({ title, url }) => ({ title, url }));
   try {
     if (!(await allow(req, "ask", 18)))
       return json("Please wait a minute.", 429);
+  } catch {
+    return json("Please try again shortly.", 503);
+  }
+  const rows = await published();
+  const direct = profileAnswer(rows, input.data.q, input.data.context);
+  if (direct)
+    return Response.json(direct, { headers: { "Cache-Control": "no-store" } });
+  const hits = search(rows, input.data.q);
+  const links = hits.slice(0, 3).map(({ title, url }) => ({ title, url }));
+  try {
     if (process.env.GEMINI_API_KEY && hits.length) {
       const res = await fetch(
         "https://generativelanguage.googleapis.com/v1beta/models/" +

@@ -7,6 +7,9 @@ export default {
       {
         source: "/:path*",
         headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
@@ -20,7 +23,7 @@ export default {
               (prod ? "" : "'unsafe-eval' ") +
               "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' " +
               (prod ? "" : "ws:") +
-              "; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+              "; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
           },
         ],
       },

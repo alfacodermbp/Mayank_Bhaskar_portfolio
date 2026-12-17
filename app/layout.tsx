@@ -23,7 +23,7 @@ export default async function Layout({
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{const d=document.documentElement.dataset;d.theme=localStorage.theme||'auto';d.motion=localStorage.motion||'auto';if(!sessionStorage.seen)d.intro='yes';sessionStorage.seen=1}catch{}`,
+            __html: `try{const d=document.documentElement.dataset;d.guide=localStorage.guide||'on';d.quality=localStorage.quality||'auto';d.theme=localStorage.theme||'auto';d.motion=localStorage.motion||'auto';if(!sessionStorage.seen)d.intro='yes';sessionStorage.seen=1}catch{}`,
           }}
         />
         <a className="skip" href="#main">

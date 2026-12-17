@@ -1,16 +1,23 @@
-[1/15] tests\site.spec.ts:5:1 › retrieves approved evidence
-[2/15] tests\site.spec.ts:11:1 › responsive hero and motion
-[3/15] tests\site.spec.ts:63:1 › pages, screenshots, project filters, browser history
-[4/15] tests\site.spec.ts:122:1 › search, terminal and assistant
-[5/15] tests\site.spec.ts:143:1 › server checks, PDF and GitHub
-[6/15] tests\site.spec.ts:175:1 › isolated local admin, inbox, draft, publication and deletion
-[7/15] tests\site.spec.ts:231:1 › touch hero readiness and navigation
-[8/15] tests\site.spec.ts:248:1 › blog, resume, skills and form validation
-[9/15] tests\timeline.spec.ts:18:1 › camera is continuous and reversible
-[10/15] tests\timeline.spec.ts:31:1 › six linked destinations, freeze, reverse and history
-[11/15] tests\timeline.spec.ts:74:1 › resizing keeps the destination readable
-[12/15] tests\timeline.spec.ts:104:3 › all projects accessible with reduced
-[13/15] tests\timeline.spec.ts:104:3 › all projects accessible with noGL
-[14/15] tests\timeline.spec.ts:127:1 › a published seventh project joins the flight automatically
-[15/15] tests\timeline.spec.ts:178:1 › AI captions accept only source text and tolerate service failure
-  15 passed (52.7s)
+[1/22] tests\guides.spec.ts:3:1 › distinct inner page guides
+[2/22] tests\guides.spec.ts:21:1 › guide preferences, controls and keyboard
+[3/22] tests\guides.spec.ts:41:1 › motion preference, 404 recovery, no guide on private or home pages
+[4/22] tests\guides.spec.ts:64:1 › menu links land at the page heading
+[5/22] tests\profile.spec.ts:5:1 › Mayank answers use the published profile and project context
+[6/22] tests\profile.spec.ts:25:1 › assistant validates requests and responds with a safe profile link
+[7/22] tests\profile.spec.ts:54:1 › cursor runner follows a mouse and stays off the hero
+[8/22] tests\site.spec.ts:5:1 › retrieves approved evidence
+[9/22] tests\site.spec.ts:11:1 › responsive hero and motion
+[10/22] tests\site.spec.ts:63:1 › pages, screenshots, project filters, browser history
+[11/22] tests\site.spec.ts:122:1 › search, terminal and assistant
+[12/22] tests\site.spec.ts:143:1 › server checks, PDF and GitHub
+[13/22] tests\site.spec.ts:175:1 › isolated local admin, inbox, draft, publication and deletion
+[14/22] tests\site.spec.ts:231:1 › touch hero readiness and navigation
+[15/22] tests\site.spec.ts:248:1 › blog, resume, skills and form validation
+[16/22] tests\timeline.spec.ts:18:1 › camera is continuous and reversible
+[17/22] tests\timeline.spec.ts:31:1 › six linked destinations, freeze, reverse and history
+[18/22] tests\timeline.spec.ts:74:1 › resizing keeps the destination readable
+[19/22] tests\timeline.spec.ts:104:3 › all projects accessible with reduced
+[20/22] tests\timeline.spec.ts:104:3 › all projects accessible with noGL
+[21/22] tests\timeline.spec.ts:127:1 › a published seventh project joins the flight automatically
+[22/22] tests\timeline.spec.ts:178:1 › AI captions accept only source text and tolerate service failure
+  22 passed (59.8s)

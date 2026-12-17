@@ -1,3 +1,4 @@
+import type { Quality } from "@/lib/quality";
 import * as T from "three";
 import { frameAt, number, smooth } from "@/lib/flight";
 import type { Entry } from "@/lib/content";
@@ -6,6 +7,7 @@ export function environment(
   canvas: HTMLCanvasElement,
   items: Entry[],
   points: number[],
+  quality: Quality,
 ) {
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -215,7 +217,9 @@ export function environment(
     scene.add(obj);
   }
   const signs = items.map((item, i) => {
-    const map = surface(1024, 384, (c) => {
+    const factor = innerWidth * devicePixelRatio >= 3000 ? 2 : 1;
+    const map = surface(1024 * factor, 384 * factor, (c) => {
+      c.scale(factor, factor);
       c.fillStyle = "#1c060b";
       c.fillRect(0, 0, 1024, 384);
       c.strokeStyle = "#cf2333";
@@ -255,7 +259,7 @@ export function environment(
   const pivot = new T.Vector3();
   let last = -1;
   function draw(p: number) {
-    if (p === last) return;
+    if (p === last || document.hidden) return;
     last = p;
     const s = frameAt(p, points);
     const tilt = shaft ? smooth(54, 69, s) : 0;
@@ -296,7 +300,11 @@ export function environment(
       2 * Math.atan(Math.max(0.59, 0.54 / camera.aspect)),
     );
     camera.updateProjectionMatrix();
-    const scale = Math.min(devicePixelRatio, 1.5, Math.sqrt(1900000 / (w * h)));
+    const scale = Math.min(
+      devicePixelRatio,
+      quality.profile.ratio,
+      Math.sqrt(quality.profile.pixels / (w * h)),
+    );
     renderer.setSize(Math.round(w * scale), Math.round(h * scale), false);
     const p = last;
     last = -1;

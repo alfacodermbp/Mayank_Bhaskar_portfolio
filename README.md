@@ -4,19 +4,44 @@
 
 **Tech Curious Guy** · AI & ML engineering student · Software developer · Bhilai, India
 
-[Résumé](docs/Mayank-Bhaskar-Pathak.pdf) · [LinkedIn](https://www.linkedin.com/in/mayank-bhashkar-pathak-7280323a4/) · [GitHub](https://github.com/alfacodermbp) · [Email](mailto:mayankbhaskar020@gmail.com)
+[Résumé](docs/Mayank-Bhaskar-Pathak.pdf) · [Instagram](https://www.instagram.com/pathakmayank20/) · [LinkedIn](https://www.linkedin.com/in/mayank-bhashkar-pathak-7280323a4/) · [GitHub](https://github.com/alfacodermbp) · [Email](mailto:mayankbhaskar020@gmail.com)
 
 ![Mayank’s portfolio with a floating anime traveler and a gold-to-crimson wordmark](docs/desktop.png)
 
-![Next.js 16](https://img.shields.io/badge/Next.js-16-291914?style=flat-square&logo=nextdotjs) ![React 19](https://img.shields.io/badge/React-19-B10C2B?style=flat-square&logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3165F3?style=flat-square&logo=typescript&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-GridFS-291914?style=flat-square&logo=mongodb) ![GSAP](https://img.shields.io/badge/GSAP-animation-FBC233?style=flat-square&logoColor=black)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-291914?style=flat-square&logo=nextdotjs) ![React 19](https://img.shields.io/badge/React-19-B10C2B?style=flat-square&logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3165F3?style=flat-square&logo=typescript&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-GridFS-291914?style=flat-square&logo=mongodb) ![Three.js](https://img.shields.io/badge/Three.js-WebGL-B10C2B?style=flat-square&logo=threedotjs)
 
-[3D flythrough](#the-project-flight) · [Projects](#selected-projects) · [Run locally](#run-locally) · [Setup guide](docs/guide.md) · [Test results](docs/verification.md)
+[Animated guides](#animated-guides) · [Ask Mayank AI](#ask-mayank-ai) · [3D flythrough](#the-project-flight) · [Projects](#selected-projects) · [Run locally](#run-locally) · [Setup guide](docs/guide.md) · [Test results](docs/verification.md)
 
 </div>
 
 I’m studying Computer Science and Engineering with a focus on AI and machine learning at Rungta International Skills University, class of 2029. I’m also a Google Student Ambassador (2026) and a PW Student Ambassador.
 
 I like building software around questions I can test. Can a warehouse team finish an inspection offline? Can someone trace a spoken answer back to its evidence? This portfolio lets you explore those questions through real project screens, an interactive calculator and step-by-step walkthroughs.
+
+## Animated guides
+
+![Ren walks across the About page and points toward the portfolio](docs/guides/preview.gif)
+
+[Watch the full 4K recording](docs/guides/flight-4k.mp4) · [Meet all 11 guides](docs/guides/README.md) · [See the 4K screenshot](docs/guides/about-3840.png)
+
+On desktop, move the mouse across an inner page to meet a tiny runner with a red scarf. He follows the pointer, waves over links and steps away from text when you stop. Each section also has a guide who points toward relevant content, from a project preview to the résumé download.
+
+<table>
+<tr>
+<td width="77%"><img src="docs/guides/new-contact.png" alt="Pip beside the contact form and the runner above the heading" width="100%"></td>
+<td width="23%"><img src="docs/guides/contact-mobile.png" alt="Phone layout with social links and compact guide" width="100%"></td>
+</tr>
+</table>
+
+The guides use articulated SVG artwork and share a motion controller. They hide during typing and dialogs, respect reduced motion and stay off the homepage. Open the menu to hide them or choose Automatic, High, Balanced or Lite animation quality.
+
+## Ask Mayank AI
+
+![The assistant answering a question about Mayank’s education and ambassador roles](docs/guides/ask.png)
+
+Try **Who is Mayank?** or **What’s his Instagram?** for answers from my public profile. Ask **Explain FieldProof AI**, then **What is its tech stack?** to see the assistant remember the project and link to its case study.
+
+Common questions use published portfolio data directly. Other questions can use Gemini when configured, with local search as a fallback. Keep private details out of chat.
 
 ## The project flight
 
@@ -93,12 +118,17 @@ For optional integrations, copy [`.env.example`](.env.example) to `.env.local`. 
 | Area | Implementation |
 | --- | --- |
 | [Pages and routes](app) | Next.js App Router with server-rendered case studies, articles, SEO metadata and a downloadable PDF résumé |
-| [Interface](components) | React, CSS, SVG and GSAP for page transitions, responsive navigation and interactive project demos |
+| [Interface](components) | React, CSS and SVG for page transitions, responsive navigation and interactive project demos |
+| [Character guides](lib/guides.ts) | [Joint animation](components/guideMotion.ts), [cursor runner](components/Runner.tsx) and [adaptive quality](lib/quality.ts) |
 | [Project timeline](components/ProjectTimeline.tsx) | [Three.js environment](components/TimelineEnvironment.ts), [Canvas dragon and petals](components/Weather.ts), [scroll timing](lib/flight.ts) and [optional captions](lib/caption.ts) |
 | [Portfolio content](lib/content.ts) | Shared project, education and experience records used across the website and résumé |
 | [Storage](lib/store.ts) | MongoDB for edits, submissions and page counts, with seed content available during outages |
-| [Assistant](app/api/ask/route.ts) | Public content retrieval with optional Gemini streaming and local search fallback |
+| [Assistant](app/api/ask/route.ts) | [Profile answers and project follow-ups](lib/answers.ts) with optional Gemini streaming and local search fallback |
 | [Administration](app/admin) | Protected editing, draft previews, image uploads and contact inbox |
+
+## Security and privacy
+
+The assistant validates request size, origin and input before looking up answers. Rate limits apply to both local and Gemini answers. The admin session uses a signed, expiring HTTP-only cookie. [Browser security headers](next.config.mjs) restrict framing, embedded objects and access to device sensors. Keep API keys and admin credentials in server-side environment variables.
 
 ## Quality checks
 
@@ -109,7 +139,7 @@ npm run build
 npm test
 ```
 
-The [Playwright suite](tests) uses installed Chrome and defaults to port 3014. [All 15 checks passed](docs/tests.txt), including reverse scrolling, browser history, motion preferences, WebGL fallback, publishing a seventh project and simulated Gemini failures. The [verification notes](docs/verification.md) include device widths, local Lighthouse measurements and integration limits.
+The [Playwright suite](tests) uses installed Chrome and defaults to port 3014. [All 22 checks passed](docs/tests.txt), including cursor behaviour, guide preferences, assistant validation, cross-origin request rejection, reverse scrolling, browser history, motion preferences, WebGL fallback, publishing a seventh project and simulated Gemini failures. The [verification notes](docs/verification.md) include device widths, local Lighthouse measurements and integration limits.
 
 ---
 

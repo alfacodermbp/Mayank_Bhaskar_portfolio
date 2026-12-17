@@ -735,3 +735,18 @@ html[data-motion="off"] .poster {
     color: CanvasText;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .page h1 {
+    animation: enterPage .48s cubic-bezier(.17,.84,.44,1) backwards;
+  }
+  html:not([data-motion="off"]) .page > .eyebrow {
+    animation: enterLabel .3s backwards;
+  }
+}
+@keyframes enterPage {
+  from {opacity: .25; transform: translateY(24px)}
+}
+@keyframes enterLabel {
+  from {opacity: 0}
+}

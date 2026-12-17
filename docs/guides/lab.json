@@ -1,0 +1,272 @@
+{
+  "before1440": {
+    "cls": 0.0025634960284448946,
+    "long": 56,
+    "lcp": 1752,
+    "load": 1373.2999999970198,
+    "fcp": 1752,
+    "js": 167688,
+    "bytes": 294985,
+    "largest": [
+      [
+        "794-52f4e7b385e5f54d.js",
+        68387
+      ],
+      [
+        "4bd1b696-1cc0061d8db089f3.js",
+        64602
+      ],
+      [
+        "adventurer-small.webp",
+        52196
+      ],
+      [
+        "manrope-latin-wght-normal.675812cc.woff2",
+        24832
+      ],
+      [
+        "anton-latin-400-normal.8051a086.woff2",
+        18912
+      ]
+    ],
+    "heap": 5277042,
+    "fps": 106.75122209006236,
+    "event": 520,
+    "buffer": 1440,
+    "heapAfter": 11626010,
+    "LayoutCount": 1280,
+    "RecalcStyleCount": 1681,
+    "ScriptDuration": 0.923803
+  },
+  "before390": {
+    "cls": 0.00009353468728240605,
+    "long": 1111,
+    "lcp": 940,
+    "load": 2490.199999999255,
+    "fcp": 292,
+    "js": 167688,
+    "bytes": 452364,
+    "largest": [
+      [
+        "adventurer.webp",
+        157522
+      ],
+      [
+        "794-52f4e7b385e5f54d.js",
+        68387
+      ],
+      [
+        "4bd1b696-1cc0061d8db089f3.js",
+        64602
+      ],
+      [
+        "adventurer-small.webp",
+        52196
+      ],
+      [
+        "manrope-latin-wght-normal.675812cc.woff2",
+        24832
+      ]
+    ],
+    "heap": 5121225,
+    "fps": 12.082045518409103,
+    "event": 144,
+    "buffer": 390,
+    "heapAfter": 8902782,
+    "LayoutCount": 502,
+    "RecalcStyleCount": 533,
+    "ScriptDuration": 1.580237
+  },
+  "before768": {
+    "cls": 0.0016855543168882527,
+    "long": 692,
+    "lcp": 708,
+    "load": 1361.7000000029802,
+    "fcp": 708,
+    "js": 167688,
+    "bytes": 294843,
+    "largest": [
+      [
+        "794-52f4e7b385e5f54d.js",
+        68387
+      ],
+      [
+        "4bd1b696-1cc0061d8db089f3.js",
+        64602
+      ],
+      [
+        "adventurer-small.webp",
+        52196
+      ],
+      [
+        "manrope-latin-wght-normal.675812cc.woff2",
+        24832
+      ],
+      [
+        "anton-latin-400-normal.8051a086.woff2",
+        18912
+      ]
+    ],
+    "heap": 5089474,
+    "fps": 22.564981433890445,
+    "event": 88,
+    "buffer": 768,
+    "heapAfter": 10791920,
+    "LayoutCount": 578,
+    "RecalcStyleCount": 639,
+    "ScriptDuration": 1.003903
+  },
+  "final1440": {
+    "cls": 0.0025630895292808,
+    "long": 111,
+    "lcp": 984,
+    "load": 717.6000000014901,
+    "fcp": 984,
+    "js": 167936,
+    "bytes": 295102,
+    "largest": [
+      [
+        "794-52f4e7b385e5f54d.js",
+        68387
+      ],
+      [
+        "4bd1b696-1cc0061d8db089f3.js",
+        64602
+      ],
+      [
+        "adventurer-small.webp",
+        52196
+      ],
+      [
+        "manrope-latin-wght-normal.675812cc.woff2",
+        24832
+      ],
+      [
+        "anton-latin-400-normal.8051a086.woff2",
+        18912
+      ]
+    ],
+    "heap": 5253716,
+    "fps": 133.72324870402744,
+    "event": 336,
+    "buffer": 1440,
+    "heapAfter": 10463521,
+    "LayoutCount": 964,
+    "RecalcStyleCount": 1464,
+    "ScriptDuration": 0.80705
+  },
+  "final390": {
+    "cls": 0.00008677435929112104,
+    "long": 1048,
+    "lcp": 976,
+    "load": 2366.400000002235,
+    "fcp": 476,
+    "js": 167936,
+    "bytes": 452621,
+    "largest": [
+      [
+        "adventurer.webp",
+        157522
+      ],
+      [
+        "794-52f4e7b385e5f54d.js",
+        68387
+      ],
+      [
+        "4bd1b696-1cc0061d8db089f3.js",
+        64602
+      ],
+      [
+        "adventurer-small.webp",
+        52196
+      ],
+      [
+        "manrope-latin-wght-normal.675812cc.woff2",
+        24832
+      ]
+    ],
+    "heap": 5182797,
+    "fps": 33.02585126979404,
+    "event": 144,
+    "buffer": 390,
+    "heapAfter": 11072769,
+    "LayoutCount": 596,
+    "RecalcStyleCount": 694,
+    "ScriptDuration": 1.73514
+  },
+  "final768": {
+    "cls": 0.0016822759450102844,
+    "long": 588,
+    "lcp": 580,
+    "load": 1461.6000000014901,
+    "fcp": 580,
+    "js": 167936,
+    "bytes": 295104,
+    "largest": [
+      [
+        "794-52f4e7b385e5f54d.js",
+        68387
+      ],
+      [
+        "4bd1b696-1cc0061d8db089f3.js",
+        64602
+      ],
+      [
+        "adventurer-small.webp",
+        52196
+      ],
+      [
+        "manrope-latin-wght-normal.675812cc.woff2",
+        24832
+      ],
+      [
+        "anton-latin-400-normal.8051a086.woff2",
+        18912
+      ]
+    ],
+    "heap": 5148820,
+    "fps": 59.61719485409475,
+    "event": 96,
+    "buffer": 768,
+    "heapAfter": 9506757,
+    "LayoutCount": 639,
+    "RecalcStyleCount": 831,
+    "ScriptDuration": 1.530586
+  },
+  "lhbefore": {
+    "time": "2026-12-17T19:52:41.229Z",
+    "version": "13.8.0",
+    "scores": {
+      "performance": 94,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "1.7 s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "270 ms",
+      "first-contentful-paint": "0.8 s",
+      "speed-index": "2.3 s",
+      "total-byte-weight": "Total size was 301 KiB"
+    }
+  },
+  "lhafter": {
+    "time": "2026-12-17T20:02:11.758Z",
+    "version": "13.8.0",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "1.7 s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "70 ms",
+      "first-contentful-paint": "0.9 s",
+      "speed-index": "2.0 s",
+      "total-byte-weight": "Total size was 301 KiB"
+    }
+  }
+}

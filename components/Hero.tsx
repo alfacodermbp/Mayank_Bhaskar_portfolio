@@ -92,6 +92,11 @@ export default function Hero() {
       el.style.setProperty("--travel", String(amount));
     }
     function update() {
+      if (
+        scrollY > innerHeight * 4 &&
+        el.style.getPropertyValue("--travel") === "1"
+      )
+        return;
       if (!frame) frame = requestAnimationFrame(render);
     }
     render();
@@ -125,7 +130,7 @@ export default function Hero() {
           <img
             src="/adventurer.webp"
             srcSet="/adventurer-small.webp 402w, /adventurer.webp 686w"
-            sizes="(max-width:740px) 21svh, 34svh"
+            sizes="(max-width:740px) 21svh, (max-device-width:740px) and (max-resolution:2dppx) 180px, 34svh"
             width={686}
             height={1024}
             alt="Anime adventurer wearing a golden cape and red scarf"
@@ -152,4 +157,3 @@ export default function Hero() {
     </div>
   );
 }
-

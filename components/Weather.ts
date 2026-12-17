@@ -1,3 +1,4 @@
+import type { Quality } from "@/lib/quality";
 import { smooth } from "@/lib/flight";
 const shapes = new Map<string, Path2D>();
 const tau = Math.PI * 2;
@@ -126,7 +127,11 @@ function dragon(c: CanvasRenderingContext2D, t: number) {
   }
   c.restore();
 }
-export function startWeather(canvas: HTMLCanvasElement, countProjects: number) {
+export function startWeather(
+  canvas: HTMLCanvasElement,
+  countProjects: number,
+  quality: Quality,
+) {
   const c = canvas.getContext("2d");
   let width = 0,
     height = 0,
@@ -144,7 +149,11 @@ export function startWeather(canvas: HTMLCanvasElement, countProjects: number) {
   function resize() {
     width = innerWidth;
     height = innerHeight;
-    const dpr = Math.min(devicePixelRatio, 1.5);
+    const dpr = Math.min(
+      devicePixelRatio,
+      quality.profile.ratio,
+      Math.sqrt(quality.profile.pixels / (width * height)),
+    );
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     c?.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -152,6 +161,12 @@ export function startWeather(canvas: HTMLCanvasElement, countProjects: number) {
   function tick(now: number) {
     if (!active || document.hidden) return;
     id = 0;
+    if (!pinned) quality.sample(now);
+    if (!pinned && now - previous < 1000 / quality.profile.rate - 1) {
+      wake();
+      return;
+    }
+
     if (!pinned) duration += Math.min(40, now - previous);
     previous = now;
     if (!c) return;
@@ -163,7 +178,9 @@ export function startWeather(canvas: HTMLCanvasElement, countProjects: number) {
         Math.sin(duration * 0.00038) *
         2;
     const departure = smooth(0.48, 1.6, y);
-    const count = width < 700 ? 70 : 175;
+    const count = Math.ceil(
+      (width < 700 ? 70 : 175) * quality.profile.particles,
+    );
     for (let j = 0; j < count; j++) {
       const z = ((j * 37) % 103) / 103,
         phase = tau * ((j * 0.618) % 1);
@@ -219,8 +236,8 @@ export function startWeather(canvas: HTMLCanvasElement, countProjects: number) {
       dragon(c, flight * 20 + blend * 3 * Math.sin(duration * 0.0011));
       c.restore();
     }
-    if (!inWorld) id = requestAnimationFrame(tick);
-    else id = 0;
+    if (!inWorld && !id) id = requestAnimationFrame(tick);
+    else if (inWorld) id = 0;
   }
   function wake() {
     if (active && !document.hidden && !id && y > 0.45)
@@ -238,7 +255,7 @@ export function startWeather(canvas: HTMLCanvasElement, countProjects: number) {
       if (!active) {
         cancelAnimationFrame(id);
         id = 0;
-      } else {
+      } else if (y > 0.45) {
         resize();
         wake();
       }
@@ -250,10 +267,16 @@ export function startWeather(canvas: HTMLCanvasElement, countProjects: number) {
       top = a;
       bottom = b;
       y = scrollY / innerHeight;
+      if (
+        enabled &&
+        y > 0.45 &&
+        (width !== innerWidth || height !== innerHeight)
+      )
+        resize();
       if (!enabled || y <= 0.45) {
         cancelAnimationFrame(id);
         id = 0;
-        c?.clearRect(0, 0, width, height);
+        if (width) c?.clearRect(0, 0, width, height);
         return;
       }
       if (pinned) {

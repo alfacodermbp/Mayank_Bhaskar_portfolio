@@ -17,21 +17,39 @@ import { useRef, useState, useEffect } from "react";
 import { links } from "@/lib/info";
 import Corner from "./Corner";
 import { VolumeX, Volume2, ArrowUp } from "lucide-react";
-import Tools from "./Tools";
+import dynamic from "next/dynamic";
+const Tools = dynamic(() => import("./Tools"));
 export default function Nav({ tagline }: { tagline: string }) {
+  const destination = useRef<string | null>(null);
+  function openPage(url: string) {
+    return {
+      scroll: false,
+      onNavigate: () => {
+        if (path === url) window.scrollTo({ top: 0, behavior: "instant" });
+        else destination.current = url;
+      },
+    };
+  }
   const path = usePathname(),
     home = path === "/",
     modal = useRef<HTMLDialogElement>(null),
     audio = useRef<AudioContext | null>(null);
+  const [guide, setGuide] = useState(true),
+    [quality, setQuality] = useState("auto");
   const [panel, open] = useState("Menu"),
     [sound, setSound] = useState(false),
     [light, setLight] = useState(false),
     [still, setStill] = useState(false);
   function show(p: string) {
+    setGuide(document.documentElement.dataset.guide !== "off");
+    setQuality(document.documentElement.dataset.quality || "auto");
     open(p);
     modal.current?.showModal();
   }
-  function toggle(key: "theme" | "motion", value: string) {
+  function toggle(
+    key: "theme" | "motion" | "guide" | "quality",
+    value: string,
+  ) {
     document.documentElement.dataset[key] = value;
     localStorage[key] = value;
     sync();
@@ -95,10 +113,15 @@ export default function Nav({ tagline }: { tagline: string }) {
     }
     function scroll() {
       document.body.classList.toggle("scrolled", scrollY > 40);
-      document.body.style.setProperty(
-        "--progress",
-        String(scrollY / Math.max(1, document.body.scrollHeight - innerHeight)),
-      );
+      if (location.pathname === "/") return;
+      document
+        .querySelector("header")
+        ?.style.setProperty(
+          "--progress",
+          String(
+            scrollY / Math.max(1, document.body.scrollHeight - innerHeight),
+          ),
+        );
     }
     scroll();
     window.addEventListener("keydown", hot);
@@ -118,6 +141,9 @@ export default function Nav({ tagline }: { tagline: string }) {
   }, []);
   useEffect(() => {
     modal.current?.close();
+    if (destination.current === path)
+      window.scrollTo({ top: 0, behavior: "instant" });
+    destination.current = null;
     if (path !== "/admin") navigator.sendBeacon("/api/visit", path);
     const observer = new IntersectionObserver((entries) =>
       entries.forEach(({ isIntersecting, target }) => {
@@ -165,6 +191,7 @@ export default function Nav({ tagline }: { tagline: string }) {
             <Link
               href="/"
               className="logo"
+              {...openPage("/")}
               aria-label="MBP /// Mayank Bhaskar Pathak home"
               onDoubleClick={() => show("Terminal")}
             >
@@ -178,6 +205,7 @@ export default function Nav({ tagline }: { tagline: string }) {
                     key={url}
                     aria-current={path === url ? "page" : undefined}
                     href={url}
+                    {...openPage(url)}
                   >
                     {name}
                   </Link>
@@ -234,7 +262,7 @@ export default function Nav({ tagline }: { tagline: string }) {
             <>
               <div className="menu">
                 {Object.entries(links).map(([k, v]) => (
-                  <Link key={k} href={v}>
+                  <Link key={k} href={v} {...openPage(v)}>
                     {k}
                   </Link>
                 ))}
@@ -260,6 +288,30 @@ export default function Nav({ tagline }: { tagline: string }) {
                 <button onClick={() => show("Terminal")}>
                   <Terminal /> Terminal
                 </button>
+                <button
+                  aria-pressed={guide}
+                  onClick={() => {
+                    toggle("guide", guide ? "off" : "on");
+                    setGuide(!guide);
+                  }}
+                >
+                  Character guide · {guide ? "On" : "Off"}
+                </button>
+                <label>
+                  Animation quality{" "}
+                  <select
+                    value={quality}
+                    onChange={(e) => {
+                      toggle("quality", e.target.value);
+                      setQuality(e.target.value);
+                    }}
+                  >
+                    <option value="auto">Automatic</option>
+                    <option value="high">High</option>
+                    <option value="balanced">Balanced</option>
+                    <option value="lite">Lite</option>
+                  </select>
+                </label>
                 <button onClick={() => toggle("motion", still ? "on" : "off")}>
                   {still ? <Play /> : <Pause />} {still ? "Enable" : "Reduce"}{" "}
                   motion

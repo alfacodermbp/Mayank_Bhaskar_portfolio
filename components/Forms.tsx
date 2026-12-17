@@ -28,6 +28,7 @@ export function Contact() {
         </button>
         <p>
           <a href={social.github}>GitHub ↗</a>　
+          <a href={social.instagram}>Instagram ↗</a>　
           <a href={social.linkedin}>LinkedIn ↗</a>　
           <Link href="/resume">Resume ↗</Link>
         </p>
@@ -172,11 +173,25 @@ type Activity = {
 };
 export function Stats() {
   const [data, set] = useState<Activity>();
+  const anchor = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
-    fetch("/api/github")
-      .then((r) => (r.ok ? r.json() : undefined))
-      .then(set)
-      .catch(() => {});
+    const controller = new AbortController();
+    const observe = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observe.disconnect();
+        fetch("/api/github", { signal: controller.signal })
+          .then((r) => (r.ok ? r.json() : undefined))
+          .then(set)
+          .catch(() => {});
+      },
+      { rootMargin: "900px 0px" },
+    );
+    observe.observe(anchor.current!);
+    return () => {
+      observe.disconnect();
+      controller.abort();
+    };
   }, []);
   return (
     <>
@@ -208,7 +223,7 @@ export function Stats() {
           )}
         </>
       )}
-      <a className="btn" href={social.github}>
+      <a ref={anchor} className="btn" href={social.github}>
         GitHub · alfacodermbp ↗
       </a>
     </>

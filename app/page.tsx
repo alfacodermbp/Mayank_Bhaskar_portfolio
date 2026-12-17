@@ -22,7 +22,7 @@ export default async function Page() {
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Mayank Bhaskar Pathak",
-            sameAs: [social.github, social.linkedin],
+            sameAs: [social.github, social.linkedin, social.instagram],
           }),
         }}
       />

@@ -1,3 +1,4 @@
+import GuideSlot from "@/components/GuideSlot";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { published } from "@/lib/store";
@@ -118,7 +119,7 @@ function Study({ item, data }: { item: Entry; data: Entry[] }) {
   );
 }
 export default async function Page(props: Props) {
-  const { data, page, item, title } = await get(props);
+  const { data, page, item, title, url } = await get(props);
   const kind = (k: Entry["kind"]) => data.filter((e) => e.kind === k);
   const profile = kind("Profile")[0];
   const gallery = kind(page === "gallery" ? "Gallery" : "Certificate").filter(
@@ -257,8 +258,9 @@ export default async function Page(props: Props) {
               <div className="reading">
                 <p>
                   This site counts page views without advertising cookies. Your
-                  browser stores theme, motion and sound preferences. A
-                  short-lived administrator cookie is used when signing in.
+                  browser stores theme, motion, guide, quality and sound
+                  preferences. A short-lived administrator cookie is used when
+                  signing in.
                 </p>
                 <p>
                   Contact details and messages are stored to respond to
@@ -277,6 +279,7 @@ export default async function Page(props: Props) {
         )}
       </div>
       <Footer />
+      {page !== "privacy" && <GuideSlot route={url} />}
     </>
   );
 }

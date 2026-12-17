@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { qualityManager } from "@/lib/quality";
 import Link from "next/link";
 import type { Entry } from "@/lib/content";
 import { clamp, number, pointList, smooth, titles } from "@/lib/flight";
 import { social } from "@/lib/info";
-import { startWeather } from "./Weather";
+
 import "./timeline.css";
 
 type World = ReturnType<typeof import("./TimelineEnvironment").environment>;
@@ -25,6 +26,8 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
   }
   useEffect(() => {
     const section = root.current!;
+    const ruler = section.querySelector<HTMLElement>(".marks")!,
+      shade = section.querySelector<HTMLElement>(".shade")!;
     const pin = section.querySelector<HTMLElement>(".flightPin")!,
       canvas = section.querySelector("canvas")!;
     const marks = Array.from(
@@ -45,19 +48,45 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
       enabled = false,
       raf = 0;
     let current = -1;
-    const weather = startWeather(
-      section.querySelector<HTMLCanvasElement>(".weather")!,
-      items.length,
-    );
+    const quality = qualityManager(() => {
+      world?.resize();
+      weather?.enable(enabled);
+      schedule();
+    });
+    let weather:
+      ReturnType<typeof import("./Weather").startWeather> | undefined;
+    let pending = false;
+    function prepareWeather() {
+      if (pending || weather || !enabled || scrollY < innerHeight * 0.12)
+        return;
+      pending = true;
+      import("./Weather")
+        .then(({ startWeather }) => {
+          if (dead) return;
+          weather = startWeather(
+            section.querySelector<HTMLCanvasElement>(".weather")!,
+            items.length,
+            quality,
+          );
+          weather.enable(enabled);
+          schedule();
+        })
+        .catch(() => {
+          pending = false;
+        });
+    }
     function update() {
       raf = 0;
       const bounds = section.getBoundingClientRect(),
         duration = bounds.height - pin.clientHeight;
       const p = enabled ? clamp(-bounds.top / Math.max(1, duration)) : 0;
-      weather.move(p, bounds.top, bounds.bottom, enabled, pin.clientHeight);
+      if (enabled && p > 0 && p < 1) quality.sample(performance.now());
+      prepareWeather();
+      weather?.move(p, bounds.top, bounds.bottom, enabled, pin.clientHeight);
       if (!enabled || bounds.top > innerHeight + 80 || bounds.bottom < -80)
         return;
-      section.style.setProperty("--p", String(p));
+      ruler.style.setProperty("--p", String(p));
+      shade.style.opacity = String(clamp((1 - p) * 14));
       world?.draw(p);
       const reveal = 1 - smooth(0.042, 0.104, p);
       intro.style.opacity = String(reveal);
@@ -69,6 +98,7 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
       text.forEach((el, i) => {
         const delta = (p - points[i]) * Math.max(1, (points.length - 1) / 5),
           distance = Math.abs(delta);
+        if (distance >= 0.059 && el.style.visibility === "hidden") return;
         const alpha = 1 - smooth(0.032, 0.058, distance);
         const heading = 1 - smooth(0.038, 0.059, distance);
         el.style.visibility = heading <= 0 ? "hidden" : "visible";
@@ -92,7 +122,7 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
       }
     }
     function schedule() {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (!document.hidden && !raf) raf = requestAnimationFrame(update);
     }
     async function load() {
       if (!enabled || !near || loading || world || dead) return;
@@ -110,7 +140,7 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
         }
         const { environment } = await import("./TimelineEnvironment");
         if (dead || !enabled) return;
-        world = environment(canvas, items, points);
+        world = environment(canvas, items, points, quality);
         update();
         section.classList.add("lit");
       } catch {
@@ -130,7 +160,7 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
         matchMedia("(min-height: 340px)").matches;
       section.classList.add("resolved");
       section.classList.toggle("flying", enabled);
-      weather.enable(enabled);
+      weather?.enable(enabled);
       if (enabled) {
         if (!world && near) void load();
       } else {
@@ -158,14 +188,20 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
     function resize() {
       configure();
       world?.resize();
-      restore(Number(section.style.getPropertyValue("--p")));
+      restore(
+        Number(
+          section
+            .querySelector<HTMLElement>(".marks")!
+            .style.getPropertyValue("--p"),
+        ),
+      );
     }
     const obs = new IntersectionObserver(
       ([entry]) => {
         near = entry.isIntersecting;
         if (near) void load();
       },
-      { rootMargin: "640px 0px" },
+      { rootMargin: "420px 0px" },
     );
     const prefs = new MutationObserver(configure);
     prefs.observe(document.documentElement, {
@@ -183,6 +219,7 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
     });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", schedule);
     window.addEventListener("pageshow", schedule);
     media.addEventListener("change", configure);
     canvas.addEventListener("webglcontextlost", fallback);
@@ -190,7 +227,9 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
       dead = true;
       cancelAnimationFrame(backFrame);
       cancelAnimationFrame(raf);
-      weather.stop();
+      quality.dispose();
+      weather?.stop();
+      document.removeEventListener("visibilitychange", schedule);
       world?.dispose();
       obs.disconnect();
       prefs.disconnect();
@@ -257,7 +296,9 @@ export default function ProjectTimeline({ items }: { items: Entry[] }) {
                         {
                           ...history.state,
                           projectProgress: Number(
-                            section.style.getPropertyValue("--p"),
+                            section
+                              .querySelector<HTMLElement>(".marks")!
+                              .style.getPropertyValue("--p"),
                           ),
                         },
                         "",

@@ -83,7 +83,12 @@ export const equal = (a: string, b: string) =>
   timingSafeEqual(Buffer.from(digest(a)), Buffer.from(digest(b)));
 export async function session() {
   const token = (await cookies()).get("mbp_session")?.value;
-  if (!token || !configured()) return false;
+  if (
+    !token ||
+    !configured() ||
+    !/^\d{13}\.[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(token)
+  )
+    return false;
   const [expires, nonce, signature] = token.split(".");
   return (
     Number(expires) > Date.now() &&

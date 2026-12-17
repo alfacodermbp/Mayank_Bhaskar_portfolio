@@ -825,3 +825,22 @@ footer .actions {
     display: none;
   }
 }
+.askNote { font-size: 13px; line-height: 1.6; color: var(--muted); }
+.askResults { overflow-wrap:anywhere; }
+.askResults > button, .askResults article a {
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:8px 13px;
+  margin: 0 6px 8px 0;
+  font-size:14px;
+  text-align:left;
+}
+.askResults > button:hover, .askResults article a:hover {
+  background:var(--accent);
+  color:var(--bg);
+}
+.askResults article {margin-bottom:20px;padding:8px 12px;border-left:3px solid #e47721}
+.askResults article strong {font-size:13px;color:var(--muted)}
+.askResults article p {line-height:1.65}

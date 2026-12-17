@@ -1,0 +1,123 @@
+.pageGuide {
+  width: 176px;
+  height: 240px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  z-index: 5;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.24s;
+  contain: strict;
+  user-select: none;
+}
+.pageGuide svg {
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+html[data-guide="off"] .pageGuide,
+html[data-motion="off"] .pageGuide,
+body:has(dialog[open], input:focus, textarea:focus) .pageGuide {
+  display: none;
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .pageGuide {
+    display: none !important;
+  }
+}
+
+.runner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 19;
+  width: 72px;
+  height: 72px;
+  transition:
+    transform 0.115s ease-out,
+    opacity 0.16s;
+  contain: strict;
+}
+.runner svg {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--direction));
+  filter: drop-shadow(0 1px 1px #fff4cf);
+}
+.runnerPose {
+  transform-origin: 40px 52px;
+  animation: watch 2.4s ease-in-out infinite;
+}
+.running .runnerPose {
+  animation: dash 0.26s ease-in-out infinite alternate;
+}
+.runnerSilk {
+  transform-origin: 43px 33px;
+  animation: stream 0.52s ease-in-out infinite alternate;
+}
+.running :is(.strideA, .strideB) {
+  transform-origin: 41px 52px;
+  animation: sprint 0.19s ease-in-out alternate infinite;
+}
+.running .strideB {
+  animation-direction: alternate-reverse;
+}
+.runnerArm {
+  transform-origin: 48px 39px;
+}
+.greet .runnerArm {
+  animation: salute 0.33s ease-in-out infinite alternate;
+}
+@keyframes watch {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes dash {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: rotate(14deg) translateY(-4px);
+  }
+}
+@keyframes stream {
+  to {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes sprint {
+  from {
+    transform: rotate(-48deg);
+  }
+  to {
+    transform: rotate(33deg);
+  }
+}
+@keyframes salute {
+  from {
+    transform: rotate(-45deg);
+  }
+  to {
+    transform: rotate(-87deg);
+  }
+}
+html[data-guide="off"] .runner,
+html[data-motion="off"] .runner,
+body:has(dialog[open], input:focus, textarea:focus) .runner {
+  display: none;
+}
+@media print,
+  (prefers-reduced-motion: reduce),
+  (hover: none),
+  (pointer: coarse),
+  (max-width: 760px) {
+  .runner {
+    display: none;
+  }
+}

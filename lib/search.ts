@@ -8,7 +8,10 @@ export function documents(data: Entry[]) {
       text:
         (
           {
-            Contact: "Email " + social.email + " or reach Mayank on LinkedIn.",
+            Contact:
+              "Email " +
+              social.email +
+              " or reach Mayank on LinkedIn or Instagram @pathakmayank20.",
             Resume: "Download the PDF or print a copy from the resume page.",
             Work:
               "Selected projects include " +
@@ -23,7 +26,7 @@ export function documents(data: Entry[]) {
         )[title] || title,
     })),
     ...data
-      .filter((e) => e.kind !== "Settings")
+      .filter((e) => e.published && e.kind !== "Settings")
       .map((e) => ({
         title: e.title,
         url: destination(e),
