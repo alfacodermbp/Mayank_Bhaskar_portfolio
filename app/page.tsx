@@ -1,7 +1,9 @@
 import Hero from "@/components/Hero";
 import { published } from "@/lib/store";
 import { projects, timeline } from "@/lib/content";
-import { Work, Skills } from "@/components/Work";
+import ProjectTimeline from "@/components/ProjectTimeline";
+import { order } from "@/lib/flight";
+import { Skills } from "@/components/Work";
 import { Contact, Stats } from "@/components/Forms";
 import { Journey, Footer, Section, Listing } from "@/components/Shared";
 import { social } from "@/lib/info";
@@ -25,28 +27,23 @@ export default async function Page() {
         }}
       />
       <Hero />
-      <div className="petalField" aria-hidden="true">
-        {Array.from({ length: 44 }, (_, i) => (
-          <i
-            key={i}
-            style={{
-              left: ((i * 47) % 101) + "%",
-              top: ((i * 31) % 107) + "%",
-              animationDelay: -(i * 2.7) + "s",
-              animationDuration: 9 + (i % 12) + "s",
-            }}
-          />
-        ))}
-      </div>{" "}
       <div className="wrap posterBody">
         {profile && (
           <Section id="about" title={profile.title} url="/about">
             <p className="lead">{profile.summary}</p>
           </Section>
         )}
-        <Section id="projects" title="Selected work" url="/projects">
-          <Work items={projects(data)} featured />
-        </Section>
+      </div>
+      {projects(data).length > 0 && (
+        <ProjectTimeline
+          items={projects(data).sort(
+            (a, b) =>
+              (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99),
+          )}
+        />
+      )}
+      <div className="wrap posterBody">
+        {" "}
         <Section id="skills" title="Technical expertise" url="/skills">
           <Skills items={data} />
         </Section>

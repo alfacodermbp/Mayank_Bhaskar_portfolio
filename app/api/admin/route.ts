@@ -1,3 +1,5 @@
+import { captionFor } from "@/lib/caption";
+import { order } from "@/lib/flight";
 import { cookies } from "next/headers";
 import {
   allow,
@@ -52,6 +54,9 @@ export async function POST(req: Request) {
     }
     if (action === "save") {
       const e = schema.parse(value);
+      delete e.timelineCaption;
+      if (e.kind === "Project" && e.published && !order.includes(e.id))
+        e.timelineCaption = await captionFor(e.summary);
       await save("content", e.id, e);
     } else if (action === "delete") {
       const key = id.parse(value);

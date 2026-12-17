@@ -1,0 +1,398 @@
+.flight {
+  --gold: #ffc265;
+  --p: 0;
+  position: relative;
+  background: #120807;
+  color: #fff4df;
+  scroll-margin: 0;
+}
+.flightPin {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #5b2115, #100506 78%);
+  padding: 7vw;
+}
+.flight :is(.rooms, .marks, .shade, .doorTitle, .weather) {
+  display: none;
+}
+.bridgeTitle h2,
+.doorTitle strong,
+.destination h3 {
+  font:
+    400 clamp(48px, 8vw, 140px)/1.07 Anton,
+    sans-serif;
+  text-transform: uppercase;
+  margin: 0;
+  color: #fff3de;
+}
+.flight p {
+  color: #fbeed8;
+  margin: 0.6em 0;
+  line-height: 1.4;
+}
+.destination {
+  padding: 36px 0;
+  border-top: 1px solid #ffcc8b55;
+}
+.destination h3 {
+  font-size: clamp(34px, 5.7vw, 110px);
+  margin: 8px 0;
+}
+.counter,
+.doorTitle span {
+  color: var(--gold);
+  font-size: clamp(11px, 1vw, 16px);
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.projectDetails small {
+  color: #efcba3;
+  display: block;
+  letter-spacing: 0.08em;
+  font-size: clamp(10px, 0.87vw, 15px);
+}
+.wayOut,
+.projectDetails > div {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.flight a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #ffeaca;
+}
+.flight a:hover,
+.marks button:hover,
+.flight a:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.flight :focus-visible {
+  outline-color: #ffc265;
+}
+.projectDetails > div {
+  margin-top: 10px;
+}
+.projectDetails a:first-child {
+  background: #be1030;
+  padding: 0 20px;
+  color: white;
+  border: 1px solid #f65e67;
+  transition: 0.2s;
+}
+.projectDetails a:first-child:hover {
+  background: #981026;
+}
+.flight.flying {
+  height: var(--length);
+  padding: 0;
+  overflow-anchor: none;
+}
+.flying .flightPin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+  isolation: isolate;
+}
+.flying .weather {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+.flying .rooms,
+.flying .shade {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+.rooms {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.lit .rooms {
+  opacity: 1;
+}
+.flying .shade {
+  background:
+    linear-gradient(
+      #0f0306b8,
+      transparent 22%,
+      transparent 40%,
+      #0e0405db 78%,
+      #0c0405e0
+    ),
+    radial-gradient(ellipse, transparent 38%, #14030366);
+  opacity: clamp(0, calc((1 - var(--p)) * 14), 1);
+}
+.flying .bridgeTitle {
+  position: absolute;
+  left: 4vw;
+  bottom: 13%;
+  pointer-events: none;
+  text-shadow: 0 3px 15px #12020288;
+}
+.bridgeTitle h2 {
+  font-size: min(15svh, 12vw);
+}
+.bridgeTitle p {
+  font-size: clamp(14px, 1.23vw, 22px);
+}
+.flying .destination {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 9%;
+  text-align: center;
+  visibility: hidden;
+  padding: 0;
+  border: none;
+  text-shadow: 0 2px 12px #1c0606;
+  transform-origin: 50% 65%;
+}
+.flying .destination h3 {
+  font-size: min(7vw, 9.3svh);
+  margin: 0.09em auto;
+}
+.flying .projectDetails {
+  opacity: var(--details);
+}
+.flying .destination p {
+  margin: 0.35em auto;
+  color: white;
+  font-size: clamp(15px, 1.35vw, 24px);
+  font-weight: 700;
+}
+.flying .projectDetails > div {
+  justify-content: center;
+}
+.flying .marks {
+  display: block;
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 11%;
+  height: 1px;
+  background: #fbeed877;
+}
+.marks:before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: #ff6338;
+  transform-origin: left;
+  transform: scaleX(var(--p));
+}
+.marks button {
+  width: 42px;
+  height: 52px;
+  justify-content: center;
+  position: absolute;
+  transform: translate(-50%, -100%);
+  color: #ffda95;
+  font: 700 14px monospace;
+  text-shadow: 1px 1px 4px black;
+}
+.marks button:nth-child(even) {
+  transform: translate(-50%, 0);
+}
+.marks button:after {
+  content: "";
+  position: absolute;
+  height: 10px;
+  bottom: -5px;
+  width: 2px;
+  background: #ffda95;
+}
+.marks button:nth-child(even):after {
+  bottom: auto;
+  top: -5px;
+}
+.marks button[aria-current="true"] {
+  color: white;
+  font-size: 19px;
+}
+.marks button[aria-current="true"]:after {
+  width: 10px;
+  transform: rotate(45deg);
+  background: #ff3851;
+}
+.flying .wayOut {
+  position: absolute;
+  left: 4%;
+  bottom: 2.3%;
+  gap: 20px;
+}
+.flying .wayOut a {
+  font-size: 12px;
+  text-shadow: 0 1px 6px #000;
+}
+.flying .doorTitle {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.doorTitle span {
+  color: #ffebbc;
+  margin-bottom: 12px;
+}
+.doorTitle strong {
+  font-size: min(16svh, 13vw);
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .flying .destination {
+    bottom: 13%;
+    left: 4%;
+    right: 4%;
+  }
+  .flying .destination h3 {
+    font-size: min(10vw, 6svh);
+  }
+  .bridgeTitle h2 {
+    font-size: 16vw;
+  }
+  .counter {
+    font-size: 10px;
+    letter-spacing: 0.055em;
+  }
+  .flying .projectDetails small {
+    letter-spacing: 0;
+  }
+  .flying .marks {
+    top: 8%;
+  }
+  .flying .wayOut {
+    gap: 14px;
+  }
+  .flying .wayOut a {
+    font-size: 11px;
+  }
+  .flying .shade {
+    background: linear-gradient(
+      #100406bb,
+      transparent 22%,
+      transparent 45%,
+      #120306ee 72%,
+      #0e0406ec
+    );
+  }
+}
+@media (max-height: 610px) {
+  .flying .destination {
+    bottom: 4%;
+  }
+  .flying .destination h3 {
+    font-size: 7svh;
+  }
+  .flying .destination p {
+    font-size: 13px;
+  }
+  .flying .projectDetails small {
+    display: none;
+  }
+  .flying .marks button {
+    height: 34px;
+  }
+  .flying .wayOut {
+    display: grid;
+    gap: 0;
+    left: 2%;
+  }
+  .flying .wayOut a {
+    font-size: 10px;
+    min-height: 32px;
+  }
+  .flying .bridgeTitle {
+    bottom: 24%;
+  }
+  .projectDetails > div {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 520px) and (max-height: 610px) {
+  .flying .wayOut {
+    display: flex;
+    gap: 14px;
+  }
+  .flying .destination {
+    bottom: 14%;
+  }
+}
+@media print {
+  .flight.flying {
+    height: auto;
+  }
+  .flight .flightPin {
+    position: static;
+    height: auto;
+  }
+  .flight .destination {
+    position: static !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .flight canvas,
+  .flight .marks,
+  .flight .shade {
+    display: none !important;
+  }
+  .projectDetails {
+    opacity: 1 !important;
+  }
+}
+.rooms {
+  filter: saturate(1.24);
+}
+.flight:not(.flying) .bridgeTitle {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.flight:not(.flying) .bridgeTitle p,
+.flight:not(.flying) .wayOut a:last-child {
+  display: none;
+}
+.flight:not(.flying) .bridgeTitle {
+  margin-bottom: 3rem;
+}
+@media (min-width: 761px) {
+  .flying .destination h3 {
+    font-size: min(6.4vw, 8.4svh);
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 340px) {
+  .flight:not(.resolved) {
+    min-height: var(--length);
+  }
+}
+
+.flying .destination :is(h3, p, .counter, small) {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.flying .destination :is(.counter, small) {
+  -webkit-line-clamp: 1;
+}
+.flying .destination h3 {
+  padding-bottom: 0.04em;
+}

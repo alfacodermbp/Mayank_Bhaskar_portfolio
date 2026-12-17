@@ -126,5 +126,6 @@ export const schema = z
     repo: z.string().regex(/^[\w.-]{0,150}$/),
     image: z.string().regex(/^(?:\/media\/[a-f0-9-]{36})?$/),
     published: z.boolean(),
+    timelineCaption: z.string().max(90).optional(),
   })
   .strict();

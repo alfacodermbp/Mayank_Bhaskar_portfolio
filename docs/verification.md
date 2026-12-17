@@ -2,7 +2,7 @@
 
 ## Local production build
 
-Next.js 16.5.2 completed the Webpack production build. ESLint and tsc --noEmit passed. Eight Playwright tests passed in 34.5 seconds with Chrome. See [test output](tests.txt) and [build output](build.txt).
+Next.js 16.5.2 completed the Webpack production build. ESLint and tsc --noEmit passed. All 15 checks passed in 52.7 seconds using Chrome and an isolated local server. The [timeline checks](timeline.md) include the scroll performance measurements. See [test output](tests.txt) and [build output](build.txt).
 
 The suite covered all public routes, six projects, two articles, custom 404, browser back, project filtering, FieldProof screen selection, skill links, form validation, terminal, search, local assistant, theme, sound, motion, touch navigation, résumé download and unauthorised access. Local integration tests covered login, draft isolation, image publication, gallery preview, duplicate rejection, inbox deletion and sign-out. A separate temporary MongoDB 8.3.16 run passed authenticated create, update and delete operations, GridFS image access checks and contact persistence. No external mail was sent.
 

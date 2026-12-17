@@ -26,6 +26,7 @@ export type Entry = {
   repo: string;
   image: string;
   published: boolean;
+  timelineCaption?: string;
 };
 export function entry(
   kind: Entry["kind"],
