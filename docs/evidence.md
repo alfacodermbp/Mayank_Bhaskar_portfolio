@@ -1,0 +1,12 @@
+# Public content review
+
+The [public account](https://github.com/alfacodermbp) returned 24 repositories. File trees and available READMEs were checked and selected implementation files reviewed. Empty repositories, duplicate versions, personal portfolios and course assignments were excluded. The very large ride project required following its backend directory separately. No downloaded project code was executed. This was a source review, not verification of each application on a device or attribution of individual commits.
+
+- [FieldProof AI](https://github.com/alfacodermbp/FieldProof-AI) includes Kotlin sources, Room storage, Compose screens, a deterministic ReportBuilder and PDF exporter. The five phone images come from docs/screenshots. Device validation and local inference remain open.
+- [CampusPulse AI](https://github.com/alfacodermbp/CampusPulse-AI) includes the risk engine, forecasting, intervention planner, chart views and Google GenAI dependency. The interactive example follows lib/analytics/riskEngine.ts. The supplied deployment opened TerraPulse. The portfolio omits that link.
+- [RAGInGoa](https://github.com/alfacodermbp/RagGoaHackthone) includes speech transcription, BM25, FAISS, hybrid retrieval and answer checks. The walkthrough explains the source architecture.
+- [Jan Shield](https://github.com/alfacodermbp/jan-shield-ai-civic-intelligence-platform) includes Python, SQLite, role checks and complaint scoring. The dashboard is labelled as a repository design concept.
+- [Health AI](https://github.com/alfacodermbp/HEALTH-AI-Healthcare-Platform) includes a Next.js interface and local JavaScript keyword rules. No medical effectiveness claim is made.
+- [Ride booking](https://github.com/alfacodermbp/donot_drink_and_drive) includes React, MongoDB connectivity, account, ride and payment routes. JWT and bcrypt are declared dependencies. Live dispatch and payments were not tested.
+
+LinkedIn could not be read. The [public résumé](https://github.com/alfacodermbp/Mayank-Bhaskar-Pathak-Resume-) mentions PW. The supplied spelling, education and leadership details take priority. The other résumé repository returned no tree. SOUL AI has insufficient evidence for an attributed case study. ARCANE appears only as a team idea. No awards, formal research status, availability or photographs were invented. The articles and résumé are drafts based on the supplied details and public source review.

@@ -1,0 +1,121 @@
+{
+  "time": "2026-12-16T21:06:59.759Z",
+  "version": "13.8.0",
+  "scores": {
+    "performance": 93,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "largest-contentful-paint": "2.8 s",
+    "cumulative-layout-shift": "0",
+    "total-blocking-time": "180 ms",
+    "first-contentful-paint": "0.8 s",
+    "speed-index": "1.8 s",
+    "total-byte-weight": "Total size was 422 KiB"
+  },
+  "flags": [
+    {
+      "id": "largest-contentful-paint",
+      "description": "2.8 s"
+    },
+    {
+      "id": "max-potential-fid",
+      "description": "200 ms"
+    },
+    {
+      "id": "mainthread-work-breakdown",
+      "description": "3.4 s"
+    },
+    {
+      "id": "color-contrast",
+      "items": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "2-0-A",
+            "path": "1,HTML,1,BODY,7,MAIN,0,DIV,1,DIV,0,SECTION,1,DIV,1,DIV,1,A",
+            "selector": "section.poster > div.mast > div.subline > a.resumeButton",
+            "boundingRect": {
+              "top": 232,
+              "bottom": 277,
+              "left": 96,
+              "right": 316,
+              "width": 220,
+              "height": 45
+            },
+            "snippet": "<a class=\"resumeButton\" href=\"/resume\">",
+            "nodeLabel": "View Resume",
+            "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 4.29 (foreground color: #ffffff, background color: #386fff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        },
+        {
+          "node": {
+            "type": "node",
+            "lhId": "2-1-STRONG",
+            "path": "1,HTML,1,BODY,7,MAIN,0,DIV,4,FOOTER,0,STRONG",
+            "selector": "main#main > div > footer > strong",
+            "boundingRect": {
+              "top": 7434,
+              "bottom": 7453,
+              "left": 29,
+              "right": 188,
+              "width": 159,
+              "height": 19
+            },
+            "snippet": "<strong>",
+            "nodeLabel": "Mayank Bhaskar Pathak",
+            "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 1.02 (foreground color: #110e10, background color: #0b0a0c, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          "subItems": {
+            "type": "subitems",
+            "items": [
+              {
+                "relatedNode": {
+                  "type": "node",
+                  "lhId": "2-2-FOOTER",
+                  "path": "1,HTML,1,BODY,7,MAIN,0,DIV,4,FOOTER",
+                  "selector": "body > main#main > div > footer",
+                  "boundingRect": {
+                    "top": 7368,
+                    "bottom": 7718,
+                    "left": 0,
+                    "right": 412,
+                    "width": 412,
+                    "height": 350
+                  },
+                  "snippet": "<footer>",
+                  "nodeLabel": "Mayank Bhaskar Pathak\nHome\nAbout\nWork\nJourney\nContact\nSkills\nAchievements\nResea…"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unused-javascript",
+      "description": "Est savings of 51 KiB"
+    },
+    {
+      "id": "bf-cache",
+      "description": "2 failure reasons"
+    },
+    {
+      "id": "image-delivery-insight",
+      "description": "Est savings of 147 KiB"
+    },
+    {
+      "id": "legacy-javascript-insight",
+      "description": "Est savings of 12 KiB"
+    },
+    {
+      "id": "network-dependency-tree-insight"
+    },
+    {
+      "id": "render-blocking-insight",
+      "description": "Est savings of 150 ms"
+    }
+  ]
+}

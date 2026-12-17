@@ -1,0 +1,9 @@
+[1/8] tests\site.spec.ts:5:1 › retrieves approved evidence
+[2/8] tests\site.spec.ts:11:1 › responsive hero and motion
+[3/8] tests\site.spec.ts:63:1 › pages, screenshots, project filters, browser history
+[4/8] tests\site.spec.ts:122:1 › search, terminal and assistant
+[5/8] tests\site.spec.ts:143:1 › server checks, PDF and GitHub
+[6/8] tests\site.spec.ts:175:1 › isolated local admin, inbox, draft, publication and deletion
+[7/8] tests\site.spec.ts:231:1 › touch hero readiness and navigation
+[8/8] tests\site.spec.ts:248:1 › blog, resume, skills and form validation
+  8 passed (34.5s)
